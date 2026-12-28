@@ -1,5 +1,5 @@
 import path from 'node:path';
-import {loadConfig, validateLead} from './server.mjs';
+import {loadConfig, validateLead} from './local-server.mjs';
 
 export function createVercelHandler(options = {}) {
   const attempts = new Map();

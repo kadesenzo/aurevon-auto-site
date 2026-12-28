@@ -6,7 +6,7 @@ Site comercial independente do painel administrativo. Inclui apresentação, rec
 
 Instale Node.js 20 ou superior. Na pasta do projeto, execute:
 
-    node server.mjs
+    node local-server.mjs
 
 Abra http://127.0.0.1:3000. Não há dependências externas. Para executar os testes:
 
