@@ -6,7 +6,8 @@
     {"source": "/api/leads", "destination": "/api/index?route=leads"}
   ],
   "functions": {
-    "api/index.mjs": {"includeFiles": "commercial.json"}
+    "api/index.mjs": {"includeFiles": "commercial.json"},
+    "api/whatsapp-campaign.mjs": {"maxDuration": 60}
   },
   "headers": [
     {
