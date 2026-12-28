@@ -132,6 +132,12 @@ form.addEventListener('submit', async (event) => {
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'Não foi possível enviar. Tente novamente.');
     form.reset(); status.className = 'success'; status.textContent = 'Solicitação registrada com sucesso.';
+    if (result.chatUrl && /^https:\/\/wa\.me\/\d{10,15}\?text=/.test(result.chatUrl)) {
+      const link = document.createElement('a');
+      link.href = result.chatUrl; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.className = 'button secondary'; link.textContent = 'Continuar no WhatsApp';
+      status.append(document.createTextNode(' Para conversar com o assistente, abra o WhatsApp e envie a mensagem. '), link);
+    }
   } catch (error) {
     status.className = 'error'; status.textContent = error.message === 'Failed to fetch' ? 'Não foi possível conectar. Tente novamente.' : error.message;
   } finally { submit.disabled = false; }
