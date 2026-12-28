@@ -1,5 +1,6 @@
 import path from 'node:path';
 import {loadConfig, validateLead} from './local-server.mjs';
+import {botReady, createStore, normalizePhone} from './whatsapp-bot.mjs';
 
 export function createVercelHandler(options = {}) {
   const attempts = new Map();
@@ -55,6 +56,14 @@ export function createVercelHandler(options = {}) {
       if (Buffer.byteLength(JSON.stringify(body)) > 16384) return json(413, {error:'Solicitação muito grande.'});
       const result = validateLead(body);
       if (result.error) return json(400, result);
+      const env = options.env || process.env;
+      if (botReady(env)) {
+        const phone = normalizePhone(result.lead.whatsapp);
+        const store = options.store || createStore(env, fetchImpl);
+        await store.command('SET', 'wa:lead:' + phone, JSON.stringify({...result.lead, createdAt:new Date().toISOString()}), 'EX', 2592000);
+        const chatUrl = 'https://wa.me/' + env.WHATSAPP_BUSINESS_NUMBER + '?text=' + encodeURIComponent('Olá! Solicitei uma demonstração do AUREVON Auto.');
+        return json(201, {ok:true, chatUrl});
+      }
       const webhook = options.webhook || process.env.LEADS_WEBHOOK_URL;
       let destination;
       try { destination = new URL(webhook); } catch { return json(503, {error:'O atendimento comercial ainda está sendo configurado.'}); }
