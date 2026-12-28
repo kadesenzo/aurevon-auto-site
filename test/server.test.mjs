@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtemp, readFile, rm} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import {createSiteServer, validateLead} from '../server.mjs';
+import {createSiteServer, validateLead} from '../local-server.mjs';
 
 const valid = {nome:'Teste', oficina:'Oficina teste', whatsapp:'(11) 99999-1234', email:'teste@example.com', cidade:'São Paulo', mensagem:'Olá', consentimento:true};
 test('validação dos dados e consentimento', () => {
