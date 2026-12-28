@@ -8,6 +8,7 @@ Site comercial: https://aurevon-auto-site.vercel.app
 - O assistente identifica dúvidas sobre módulos, implantação e condições comerciais. As respostas são programadas com base na apresentação pública.
 - O visitante pode pedir AGENDAR ou HUMANO. O bot pausa e registra uma solicitação na fila privada da equipe.
 - PARAR encerra o atendimento automático até a pessoa enviar INICIAR.
+- Para preservar conversas pessoais, o bot só inicia quando a mensagem menciona AUREVON ou vem de um contato de campanha autorizada. Uma conversa ativa expira após 24 horas sem mensagens.
 - A campanha opcional envia um modelo aprovado pela Meta a até 20 contatos autorizados por lote. O modelo deve incluir o endereço do site.
 
 O bot não acessa o painel interno do AUREVON Auto. Também não existe uma tela de gestão de campanhas ou caixa de atendimento neste projeto. A equipe precisa conectar uma caixa de atendimento compatível e acompanhar a fila privada.

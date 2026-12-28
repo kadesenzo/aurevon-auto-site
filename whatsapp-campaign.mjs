@@ -64,6 +64,7 @@ export function createCampaignHandler({env = process.env, fetchImpl = fetch, sto
             body:JSON.stringify({messaging_product:'whatsapp', to:phone, type:'template', template:{name:env.WHATSAPP_TEMPLATE_NAME, language:{code:env.WHATSAPP_TEMPLATE_LANGUAGE || 'pt_BR'}}})
           });
           const status = response.ok ? 'accepted' : 'rejected';
+          if (response.ok) await store.command('SET', 'wa:campaign-contact:' + phone, '1', 'EX', 2592000);
           await store.command('SET', key, JSON.stringify({status, optInAt:lead.optInAt, optInSource:lead.optInSource}), 'EX', 7776000);
           results[i] = {phone, status};
         } catch {

@@ -89,11 +89,16 @@ export function createWhatsAppHandler({env = process.env, fetchImpl = fetch, sto
           if (!message.id || !/^\d{10,15}$/.test(message.from || '')) continue;
           const text = message.text?.body || message.button?.text || message.interactive?.button_reply?.title || message.interactive?.list_reply?.title;
           if (!text) continue;
+          const key = 'wa:session:' + message.from;
+          const [saved, campaignContact] = await Promise.all([
+            store.command('GET', key), store.command('GET', 'wa:campaign-contact:' + message.from)
+          ]);
+          // A personal number may receive unrelated chats. Only engage known leads
+          // or people who explicitly mention the business in their first message.
+          if (!saved && !campaignContact && !/\baurevon\b/i.test(text)) continue;
           const lock = 'wa:message:' + message.id;
           if (!(await store.command('SET', lock, 'processing', 'NX', 'EX', 120))) continue;
           try {
-            const key = 'wa:session:' + message.from;
-            const saved = await store.command('GET', key);
             const state = saved ? JSON.parse(saved) : {};
             const reply = replyFor(text, state);
             if (reply) {
@@ -104,7 +109,7 @@ export function createWhatsAppHandler({env = process.env, fetchImpl = fetch, sto
               if (!response.ok) throw new Error('WhatsApp unavailable');
               const stateValue = JSON.stringify({mode:reply.mode, stage:reply.stage, started:true, updatedAt:new Date().toISOString()});
               if (reply.mode === 'human' || reply.mode === 'stopped') await store.command('SET', key, stateValue);
-              else await store.command('SET', key, stateValue, 'EX', 2592000);
+              else await store.command('SET', key, stateValue, 'EX', 86400);
               if (reply.mode === 'human') {
                 await store.command('SET', 'wa:handoff:' + message.from, JSON.stringify({phone:message.from, requestedAt:new Date().toISOString()}), 'EX', 2592000);
                 await store.command('ZADD', 'wa:handoffs', Date.now(), message.from);
