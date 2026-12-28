@@ -15,6 +15,20 @@ O bot não acessa o painel interno do AUREVON Auto. Também não existe uma tela
 
 ## 1. Preparar o número
 
+### Manter o WhatsApp Business no celular
+
+Para usar o mesmo número no aplicativo e na API, procure um parceiro habilitado pela Meta que ofereça **Coexistência**. O cadastro comum de número no painel de desenvolvedores pode informar que o número já está em uso. Não exclua a conta nem desregistre o número para contornar esse aviso.
+
+1. Faça backup no celular e mantenha o WhatsApp Business atualizado.
+2. Confira a elegibilidade, as tarifas e as condições do parceiro antes de contratar ou conectar.
+3. No fluxo de conexão do parceiro, escolha a conta existente do WhatsApp Business. Confirme a conexão no próprio celular quando a Meta solicitar.
+4. Revise com cuidado qualquer opção de compartilhar histórico ou contatos. Como o número é pessoal, evite compartilhar histórico particular. Não habilite sincronização sem entender quais dados serão enviados.
+5. Após a conexão, configure as credenciais autorizadas e o webhook conforme a seção 2. Teste com um contato que concordou em participar.
+
+A Meta documenta requisitos e limitações em https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users . O parceiro pode cobrar pelo serviço e a API pode ter tarifas. A coexistência também altera alguns recursos do aplicativo, incluindo mensagens temporárias e listas de transmissão. O código do bot não implementa sincronização de histórico ou eventos de mensagens enviadas pelo aplicativo. Antes de atender manualmente, pause o bot pelo encaminhamento humano para evitar respostas concorrentes.
+
+O filtro de conversas pessoais reduz respostas indevidas, mas a API ainda pode receber eventos de mensagens do número. Revise a privacidade antes de ativar o webhook.
+
 1. Acesse https://developers.facebook.com/ e crie ou selecione o aplicativo empresarial com o produto WhatsApp.
 2. No Gerenciador do WhatsApp da Meta, adicione o número da empresa e conclua a verificação solicitada. Confira as opções de coexistência se o número já estiver no aplicativo WhatsApp Business. Não desregistre o número atual sem avaliar a migração e o impacto no atendimento.
 3. Em Configuração da API, obtenha o ID do número, o token de acesso autorizado e o segredo do aplicativo. Use um token de produção com permissões adequadas e acompanhe sua validade.
