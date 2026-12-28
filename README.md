@@ -42,6 +42,22 @@ Não há envio automático de e-mail ou WhatsApp. A equipe deve definir quem rec
 
 ## Publicação
 
+### Vercel
+
+Importe o repositório no painel da Vercel. Selecione a pasta raiz do repositório e o preset Other. O arquivo vercel.json configura o comando de build e a pasta dist. O projeto inclui uma função em api/index.mjs para a configuração e o formulário.
+
+Configure em Settings → Environment Variables:
+
+- SITE_ORIGIN: origem pública definitiva, como https://exemplo.com. Sem ela, a produção pode usar o domínio de produção fornecido pela Vercel.
+- LEADS_WEBHOOK_URL: URL HTTPS do serviço autorizado a receber solicitações comerciais em JSON.
+- LEADS_WEBHOOK_TOKEN: token opcional enviado no cabeçalho Authorization como Bearer. Guarde-o apenas nas variáveis da Vercel.
+
+Sem um webhook configurado, o formulário informa que o atendimento está sendo configurado e não registra os dados. O serviço de destino deve responder com status 2xx após armazená-los. Configure limites de requisição na infraestrutura para proteção adicional contra abuso.
+
+Após alterar variáveis, faça um novo deployment. O plano de hospedagem, domínio e integração do destino devem ser definidos pela AUREVON. O deploy estático por GitHub Pages não executa a API.
+
+### Servidor Node próprio
+
 Não foi feita publicação. Após autorização e definição do domínio, hospede o processo Node atrás de um proxy HTTPS. Configure as variáveis de ambiente:
 
 - PORT: porta do processo, padrão 3000.

@@ -32,7 +32,7 @@ function getOrigin(value) {
     return url.origin;
   } catch { throw new Error('SITE_ORIGIN deve ser uma origem válida, sem caminho.'); }
 }
-async function loadConfig(configPath) {
+export async function loadConfig(configPath) {
   let data = {};
   try { data = JSON.parse(await readFile(configPath, 'utf8')); } catch (error) {
     if (error.code !== 'ENOENT') throw error;
