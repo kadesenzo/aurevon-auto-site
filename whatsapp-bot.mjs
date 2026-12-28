@@ -14,7 +14,7 @@ export function validSignature(raw, signature, secret) {
 
 export function replyFor(text, state = {}) {
   const input = String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-  if (/\b(parar|sair|cancelar|remover|stop|pare)\b/.test(input)) return {text:'Tudo certo. O atendimento automático foi encerrado. Se quiser voltar, envie INICIAR.', mode:'stopped'};
+  if (/\b(parar|sair|cancelar|remover|stop|pare)\b|\b(nao tenho interesse|sem interesse|nao quero|nao me mande|nao me envie)\b/.test(input)) return {text:'Tudo certo. O atendimento automático foi encerrado. Se quiser voltar, envie INICIAR.', mode:'stopped'};
   if (/^(iniciar|recomecar)$/.test(input)) return {text:'Olá! Sou o assistente virtual da AUREVON Auto. Posso apresentar a plataforma ou encaminhar você à equipe. O que prefere?', mode:'active'};
   if (state.mode === 'human' || state.mode === 'stopped') return null;
   if (/\b(humano|atendente|pessoa|equipe|vendedor|contratar|comprar|agendar)\b/.test(input)) return {text:'Vou encaminhar seu interesse à equipe comercial da AUREVON. Uma pessoa poderá continuar o atendimento por aqui.', mode:'human'};

@@ -1,0 +1,11 @@
+{
+  "campaignId": "demonstracao_01",
+  "leads": [
+    {
+      "phone": "NUMERO_COM_DDI_E_DDD",
+      "consent": false,
+      "optInAt": "2026-01-01T12:00:00Z",
+      "optInSource": "referencia_do_registro_de_autorizacao"
+    }
+  ]
+}

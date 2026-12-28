@@ -4,3 +4,6 @@ node_modules/
 dist/
 .vercel/
 .env.local
+leads.json
+leads-*.json
+!leads.example.json

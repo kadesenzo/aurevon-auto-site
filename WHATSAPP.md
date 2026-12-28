@@ -28,7 +28,7 @@ O bot usa respostas programadas em português. Ele conhece a apresentação púb
 
 Depois de configurar, faça um novo deployment. No painel Meta, configure o callback HTTPS em `https://SEU-DOMINIO/api/whatsapp`, informe o mesmo token de verificação e assine o campo `messages` da conta WhatsApp Business. Confira se o aplicativo e o número estão habilitados para uso em produção. Faça um teste com um número autorizado.
 
-O visitante precisa enviar a primeira mensagem no WhatsApp. Este projeto não envia mensagens comerciais automaticamente a números digitados no formulário. Mensagens iniciadas pela empresa fora da janela de atendimento exigem modelos aprovados e consentimento adequado conforme as regras da Meta.
+O visitante precisa enviar a primeira mensagem no WhatsApp. O formulário não dispara mensagens automaticamente para números digitados. O projeto também oferece campanhas manuais com modelos aprovados e consentimento registrado. Consulte [GUIA-WHATSAPP.md](GUIA-WHATSAPP.md).
 
 ## Atendimento humano
 
