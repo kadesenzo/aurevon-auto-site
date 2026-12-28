@@ -1,10 +1,15 @@
-import {cp, mkdir, readFile, writeFile} from 'node:fs/promises';
+import {cp, copyFile, mkdir, readFile, writeFile, rm} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
 await mkdir(dist, {recursive:true});
-await cp(path.join(root, 'public'), dist, {recursive:true});
+const publicDir = path.join(root, 'public');
+const browserEntry = path.join(publicDir, 'app.js');
+await cp(publicDir, dist, {recursive:true, filter: source => source !== browserEntry});
+// Vercel can mistake app.js for a Node server entrypoint.
+await rm(path.join(dist, 'app.js'), {force:true});
+await copyFile(browserEntry, path.join(dist, 'site-client.js'));
 const rawOrigin = process.env.SITE_ORIGIN || (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : '');
 let origin = '';
 if (rawOrigin) {
@@ -14,7 +19,7 @@ if (rawOrigin) {
 }
 const config = JSON.parse(await readFile(path.join(root, 'commercial.json'), 'utf8'));
 const indexPath = path.join(dist, 'index.html');
-let html = await readFile(indexPath, 'utf8');
+let html = (await readFile(indexPath, 'utf8')).replace('src="/app.js"', 'src="/site-client.js"');
 if (typeof config.faviconImage === 'string' && /^\/assets\/[a-zA-Z0-9_./-]+\.(png|svg|ico)$/i.test(config.faviconImage) && !config.faviconImage.includes('..')) {
   html = html.replace('href="/favicon.svg" type="image/svg+xml"', 'href="' + config.faviconImage + '"');
 }
