@@ -39,7 +39,7 @@ test('webhook verifica desafio, assinatura e evita responder duas vezes', async 
   const base = 'http://127.0.0.1:' + server.address().port;
   try {
     assert.equal(await (await fetch(base + '/?hub.mode=subscribe&hub.verify_token=verify&hub.challenge=1234')).text(),'1234');
-    const body = JSON.stringify({object:'whatsapp_business_account',entry:[{changes:[{value:{metadata:{phone_number_id:'123'},messages:[{id:'msg1',from:'5511999991234',text:{body:'Olá'}}]}}]}]});
+    const body = JSON.stringify({object:'whatsapp_business_account',entry:[{changes:[{value:{metadata:{phone_number_id:'123'},messages:[{id:'msg1',from:'5511999991234',text:{body:'Olá, solicitei uma demonstração do AUREVON Auto'}}]}}]}]});
     const signature = 'sha256=' + createHmac('sha256','secret').update(body).digest('hex');
     const post = sig => fetch(base,{method:'POST',headers:{'x-hub-signature-256':sig},body});
     assert.equal((await post('sha256=bad')).status,403);
@@ -47,5 +47,9 @@ test('webhook verifica desafio, assinatura e evita responder duas vezes', async 
     assert.equal((await post(signature)).status,200);
     assert.equal(sent.length,1);
     assert.equal(sent[0].to,'5511999991234');
+    const personal = body.replace('msg1','msg2').replace('5511999991234','5511988881234').replace('Olá, solicitei uma demonstração do AUREVON Auto','Oi, tudo bem?');
+    const personalSig = 'sha256=' + createHmac('sha256','secret').update(personal).digest('hex');
+    assert.equal((await fetch(base,{method:'POST',headers:{'x-hub-signature-256':personalSig},body:personal})).status,200);
+    assert.equal(sent.length,1);
   } finally { await new Promise(resolve => server.close(resolve)); }
 });
