@@ -1,4 +1,5 @@
 import {createHmac, timingSafeEqual} from 'node:crypto';
+import {createD1Store} from './whatsapp-d1.mjs';
 
 export const normalizePhone = value => {
   const digits = String(value || '').replace(/\D/g, '');
@@ -42,6 +43,7 @@ export function replyFor(text, state = {}) {
 }
 
 export function createStore(env = process.env, fetchImpl = fetch) {
+  if (env.WA_DB) return createD1Store(env.WA_DB);
   const url = env.UPSTASH_REDIS_REST_URL;
   const token = env.UPSTASH_REDIS_REST_TOKEN;
   const ready = Boolean(url && token && /^https:\/\//.test(url));

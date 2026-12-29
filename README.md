@@ -40,6 +40,8 @@ O projeto inclui uma integração opcional com o atendimento automático pela AP
 
 Para configurar o número e campanhas autorizadas de até 20 contatos, consulte [GUIA-WHATSAPP.md](GUIA-WHATSAPP.md).
 
+Para hospedar o bot no Cloudflare Workers com armazenamento D1, consulte [cloudflare/README.md](cloudflare/README.md).
+
 O formulário valida os dados no navegador e no servidor. As solicitações são gravadas em data/leads.ndjson, uma linha JSON por solicitação. O arquivo não é servido pelo site. O servidor precisa de permissão de escrita nesse diretório. A variável LEADS_DIR permite escolher um diretório privado persistente fora da pasta pública.
 
 Não há envio automático de e-mail ou WhatsApp. A equipe deve definir quem recebe e acompanha os registros. Antes de abrir o site ao público, configure armazenamento persistente protegido, acesso restrito, política de retenção e backups. Em ambientes com várias instâncias, substitua o arquivo e o limitador em memória por serviços compartilhados adequados.

@@ -20,7 +20,7 @@ export function validateCampaign(body, now = Date.now()) {
   return {campaignId:body.campaignId, leads, send:body.send === true};
 }
 
-export function createCampaignHandler({env = process.env, fetchImpl = fetch, store = createStore(env, fetchImpl)} = {}) {
+export function createCampaignHandler({env = process.env, fetchImpl = fetch, store = createStore(env, fetchImpl), maxBatch = 20} = {}) {
   return async (req, res) => {
     res.setHeader('Cache-Control','no-store'); res.setHeader('Content-Type','application/json; charset=utf-8');
     const respond = (status, data) => { res.statusCode = status; res.end(JSON.stringify(data)); };
@@ -46,6 +46,7 @@ export function createCampaignHandler({env = process.env, fetchImpl = fetch, sto
     } catch { return respond(400, {error:'JSON inválido.'}); }
     const campaign = validateCampaign(body);
     if (campaign.error) return respond(400, campaign);
+    if (campaign.leads.length > maxBatch) return respond(400, {error:'Divida o lote em até ' + maxBatch + ' contatos.'});
     if (!campaign.send) return respond(200, {mode:'preview', count:campaign.leads.length, campaignId:campaign.campaignId, phones:campaign.leads.map(l => l.phone)});
     if (!botReady(env) || !store.ready || !/^[a-z0-9_]+$/.test(env.WHATSAPP_TEMPLATE_NAME || '')) return respond(503, {error:'Integração ou modelo aprovado não configurado.'});
     const results = new Array(campaign.leads.length); let index = 0;
