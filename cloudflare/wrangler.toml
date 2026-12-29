@@ -1,0 +1,10 @@
+name = "aurevon-whatsapp"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Set database_id to the ID of the D1 database created for this Worker.
+[[d1_databases]]
+binding = "WA_DB"
+database_name = "aurevon-whatsapp-data"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
